@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jason Rathjen — developer & tinkerer</title>
+<meta name="description" content="Indie developer. I build Perigee, a native iOS client for Hermes agents, plus whatever else seems worth making.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23888' stroke-width='2'/%3E%3Ccircle cx='16' cy='5' r='4' fill='%23e8590c'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #fafaf8;
+    --surface: #ffffff;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --border: #e4e2dd;
+    --accent: #e8590c;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131315;
+      --surface: #1c1c1f;
+      --text: #ececec;
+      --muted: #9a9a9a;
+      --border: #2c2c30;
+      --accent: #ff7a33;
+    }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    padding: 48px 20px 64px;
+  }
+  main { max-width: 640px; margin: 0 auto; }
+  h1 { font-size: 1.9rem; letter-spacing: -0.02em; }
+  .tagline { color: var(--muted); margin-top: 4px; }
+  section { margin-top: 44px; }
+  h2 {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  p + p { margin-top: 12px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+  }
+  .app-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+  .app-head img { width: 56px; height: 56px; border-radius: 13px; }
+  .app-head .name { font-weight: 600; font-size: 1.1rem; }
+  .app-head .status { color: var(--muted); font-size: 0.85rem; }
+  .card p { font-size: 0.95rem; }
+  .card .support-note {
+    margin-top: 14px; padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 0.9rem; color: var(--muted);
+  }
+
+  ul.links { list-style: none; }
+  ul.links li { padding: 2px 0; }
+  footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Jason Rathjen</h1>
+    <p class="tagline">Indie developer &amp; serial tinkerer.</p>
+  </header>
+
+  <section>
+    <p>I like building things — apps, tools, automations, and the occasional
+    project that exists purely because I wondered if it would work. Everything
+    here is self-funded tinkering, made because it seemed worth making.</p>
+  </section>
+
+  <section id="perigee">
+    <h2>Perigee</h2>
+    <div class="card">
+      <div class="app-head">
+        <img src="perigee-icon.png" alt="Perigee app icon" width="56" height="56">
+        <div>
+          <div class="name">Perigee</div>
+          <div class="status">Native iOS client for Hermes agents — in TestFlight, App Store planned</div>
+        </div>
+      </div>
+      <p>Your agent runs on your own machine; Perigee is the moment it comes
+      nearest. Chat with your Hermes from your phone — streaming replies, tool
+      activity, approvals, files, voice — with no accounts, no telemetry, and
+      no middleman servers. Your key goes in the iOS Keychain and your words go
+      to your own hardware, nowhere else.</p>
+      <p class="support-note" id="support"><strong>Support:</strong> questions,
+      bug reports, and ideas are genuinely welcome —
+      email <a href="mailto:jasontrathjen@gmail.com">jasontrathjen@gmail.com</a>.
+      There is no telemetry, so if something breaks, telling me is how it gets
+      fixed.</p>
+    </div>
+  </section>
+
+  <section id="links">
+    <h2>Elsewhere</h2>
+    <ul class="links">
+      <li><a href="https://github.com/jtrathjen">GitHub</a> — code and projects</li>
+      <li><a href="https://buymeacoffee.com/jasonrathjen">Buy me a coffee</a> — if something I made earned its place</li>
+      <li><a href="mailto:jasontrathjen@gmail.com">Email</a> — the direct line</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Hermes is open-source agent software; Perigee is an independent client
+    for it and is not affiliated with any other product or company.</p>
+  </footer>
+</main>
+</body>
+</html>
