@@ -4,123 +4,1042 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jason Rathjen — developer & tinkerer</title>
-<meta name="description" content="Indie developer. I build Perigee, a native iOS client for Hermes agents, plus whatever else seems worth making.">
+<meta name="description" content="Indie developer in Iowa. Native Apple apps, small-business storefronts, automations, and the occasional soldering iron. Maker of Perigee, Everstack Studio and Level B Supply Co.">
+<meta property="og:title" content="Jason Rathjen — developer & tinkerer">
+<meta property="og:description" content="Native Apple apps, storefronts, automations and hardware projects.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jtrathjen.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23888' stroke-width='2'/%3E%3Ccircle cx='16' cy='5' r='4' fill='%23e8590c'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#07060d">
 <style>
   :root {
-    --bg: #fafaf8;
-    --surface: #ffffff;
-    --text: #1a1a1a;
-    --muted: #6b6b6b;
-    --border: #e4e2dd;
-    --accent: #e8590c;
-    color-scheme: light dark;
+    --bg: #07060d;
+    --surface: #100e1b;
+    --surface-2: #17142a;
+    --text: #f2f0fb;
+    --muted: #a5a1c2;
+    --faint: #6a668c;
+    --border: #262243;
+    --orange: #ff7a33;
+    --pink: #ff4d9d;
+    --violet: #a47bff;
+    --cyan: #3dd6ff;
+    --lime: #b6f36a;
+    --amber: #ffc24a;
+    --accent: var(--orange);
+    --accent-2: var(--pink);
+    --accent-ink: #160a05;
+    --live: #5ef2a0;
+    --beta: var(--cyan);
+    --dev: var(--violet);
+    --tool: var(--amber);
+    --c: var(--orange);
+    --rainbow: linear-gradient(100deg, var(--orange), var(--pink) 35%, var(--violet) 65%, var(--cyan));
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    color-scheme: dark;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #131315;
-      --surface: #1c1c1f;
-      --text: #ececec;
-      --muted: #9a9a9a;
-      --border: #2c2c30;
-      --accent: #ff7a33;
-    }
-  }
+
   * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: var(--sans);
     line-height: 1.6;
-    padding: 48px 20px 64px;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
-  main { max-width: 640px; margin: 0 auto; }
-  h1 { font-size: 1.9rem; letter-spacing: -0.02em; }
-  .tagline { color: var(--muted); margin-top: 4px; }
-  section { margin-top: 44px; }
-  h2 {
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 14px;
-  }
-  p + p { margin-top: 12px; }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 12px; top: 12px; z-index: 100; background: var(--surface); padding: 8px 12px; border-radius: 8px; }
 
+  /* ---------- nav ---------- */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    backdrop-filter: saturate(160%) blur(14px);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .25s;
+  }
+  .nav.stuck { border-bottom-color: var(--border); }
+  .nav .wrap { display: flex; align-items: center; gap: 18px; height: 58px; }
+  .brand { display: flex; align-items: center; gap: 10px; white-space: nowrap; color: var(--text); font-weight: 650; letter-spacing: -.01em; }
+  .brand:hover { text-decoration: none; }
+  .brand svg { width: 22px; height: 22px; }
+  .brand .sat { transform-origin: 16px 16px; animation: spin 9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .nav nav { margin-left: auto; display: flex; gap: 4px; }
+  .nav nav a {
+    color: var(--muted); font-size: .9rem; padding: 6px 11px; border-radius: 8px;
+    transition: color .2s, background .2s;
+  }
+  .nav nav a:hover { color: var(--text); text-decoration: none; background: var(--surface); }
+  .nav nav a.active { color: var(--text); background: var(--surface-2); }
+  .theme {
+    width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--muted); cursor: pointer;
+    display: grid; place-items: center; transition: color .2s, transform .3s;
+  }
+  .theme:hover { color: var(--accent); transform: rotate(20deg); }
+  .theme svg { width: 16px; height: 16px; }
+  .progress {
+    position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    transform-origin: 0 50%; transform: scaleX(0);
+  }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; isolation: isolate; }
+  #sky { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+  .hero::after {
+    content: ""; position: absolute; inset: auto 0 0 0; height: 140px; z-index: -1;
+    background: linear-gradient(to bottom, transparent, var(--bg));
+  }
+  .hero .wrap { padding-top: 104px; padding-bottom: 96px; }
+  .eyebrow {
+    font-family: var(--mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--muted); display: inline-flex; align-items: center; gap: 9px;
+  }
+  .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 0 var(--live); animation: pulse 2.4s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--live) 60%, transparent); } 70%,100% { box-shadow: 0 0 0 10px transparent; } }
+  h1 {
+    font-size: clamp(2.6rem, 7.4vw, 5rem); line-height: 1.02; letter-spacing: -.04em;
+    font-weight: 750; margin-top: 18px; max-width: 13ch;
+  }
+  h1 .grad {
+    background: linear-gradient(100deg, var(--accent) 10%, var(--accent-2) 60%, var(--accent) 110%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: sheen 7s ease-in-out infinite;
+  }
+  @keyframes sheen { 50% { background-position: 100% 0; } }
+  .lede { color: var(--muted); font-size: clamp(1.02rem, 1.6vw, 1.18rem); max-width: 56ch; margin-top: 22px; }
+  .lede strong { color: var(--text); font-weight: 600; }
+  .typed { font-family: var(--mono); font-size: .95rem; color: var(--muted); margin-top: 22px; min-height: 1.6em; }
+  .typed b { color: var(--accent); font-weight: 500; }
+  .caret { display: inline-block; width: 8px; height: 1.05em; background: var(--accent); vertical-align: -3px; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: .95rem;
+    padding: 11px 18px; border-radius: 11px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text);
+    transition: transform .2s, border-color .2s, box-shadow .2s;
+  }
+  .btn:hover { text-decoration: none; transform: translateY(-2px); border-color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); box-shadow: 0 8px 28px -10px var(--accent); }
+  .btn svg { width: 16px; height: 16px; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 58px; max-width: 640px; }
+  .stat { border-left: 2px solid var(--border); padding-left: 14px; }
+  .stat b { display: block; font-size: 1.7rem; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--muted); font-size: .8rem; }
+
+  /* ---------- sections ---------- */
+  section { padding: 54px 0; }
+  .sec-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; }
+  .sec-head .no { font-family: var(--mono); font-size: .8rem; color: var(--accent); }
+  h2 { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.03em; }
+  .sec-sub { color: var(--muted); max-width: 62ch; margin-bottom: 26px; }
+
+  /* ---------- filter bar ---------- */
+  .filters {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    padding: 12px 0; margin-bottom: 18px;
+  }
+  .chip {
+    font: inherit; font-size: .86rem; cursor: pointer; color: var(--muted);
+    padding: 6px 13px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface);
+    transition: color .2s, border-color .2s, background .2s;
+  }
+  .chip:hover { color: var(--text); border-color: var(--faint); }
+  .chip[aria-pressed="true"] { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+  .chip i { font-style: normal; opacity: .65; margin-left: 5px; font-variant-numeric: tabular-nums; }
+  .search { margin-left: auto; position: relative; }
+  .search input {
+    font: inherit; font-size: .88rem; color: var(--text); width: 210px;
+    padding: 7px 34px 7px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface);
+  }
+  .search input::placeholder { color: var(--faint); }
+  .search kbd {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    font-family: var(--mono); font-size: .7rem; color: var(--faint);
+    border: 1px solid var(--border); border-radius: 5px; padding: 0 5px; pointer-events: none;
+  }
+  .empty { display: none; color: var(--muted); padding: 30px 0; text-align: center; }
+
+  /* ---------- cards ---------- */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
   .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 20px;
+    position: relative; overflow: hidden;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 22px; display: flex; flex-direction: column; gap: 12px;
+    transition: transform .25s cubic-bezier(.2,.7,.2,1), border-color .25s, box-shadow .25s, opacity .3s;
   }
-  .app-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
-  .app-head img { width: 56px; height: 56px; border-radius: 13px; }
-  .app-head .name { font-weight: 600; font-size: 1.1rem; }
-  .app-head .status { color: var(--muted); font-size: 0.85rem; }
-  .card p { font-size: 0.95rem; }
-  .card .support-note {
-    margin-top: 14px; padding-top: 14px;
-    border-top: 1px solid var(--border);
-    font-size: 0.9rem; color: var(--muted);
+  .card::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), var(--glow), transparent 60%);
   }
+  .card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); box-shadow: 0 18px 40px -24px rgba(0,0,0,.6); }
+  .card:hover::before { opacity: 1; }
+  .card.hide { display: none; }
+  .card.wide { grid-column: 1 / -1; }
+  .card-top { display: flex; align-items: center; gap: 12px; }
+  .icon {
+    width: 44px; height: 44px; flex: none; border-radius: 11px; display: grid; place-items: center;
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--accent);
+  }
+  .icon svg { width: 22px; height: 22px; }
+  .icon img { width: 100%; height: 100%; border-radius: 10px; display: block; }
+  .card h3 { font-size: 1.08rem; letter-spacing: -.015em; line-height: 1.25; }
+  .kind { color: var(--muted); font-size: .82rem; }
+  .card p { color: var(--muted); font-size: .93rem; }
+  .card p strong { color: var(--text); font-weight: 600; }
+  .badge {
+    margin-left: auto; align-self: flex-start; flex: none;
+    font-family: var(--mono); font-size: .68rem; letter-spacing: .05em; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .b-live { color: var(--live); } .b-beta { color: var(--beta); } .b-dev { color: var(--dev); } .b-tool { color: var(--tool); }
+  .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
+  .stack span {
+    font-family: var(--mono); font-size: .72rem; color: var(--muted);
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 2px 7px;
+  }
+  .go { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: .9rem; }
+  .go svg { width: 14px; height: 14px; transition: transform .2s; }
+  .go:hover svg { transform: translate(2px, -2px); }
+  .lock { color: var(--faint); font-size: .82rem; display: inline-flex; align-items: center; gap: 6px; }
+  .lock svg { width: 13px; height: 13px; }
+  .card-foot { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 
-  ul.links { list-style: none; }
-  ul.links li { padding: 2px 0; }
-  footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; }
+  /* featured */
+  .feature { display: grid; grid-template-columns: 1.25fr 1fr; gap: 30px; padding: 30px; align-items: center; }
+  .feature h3 { font-size: 1.6rem; letter-spacing: -.03em; }
+  .feature .points { list-style: none; display: grid; gap: 9px; }
+  .feature .points li {
+    font-size: .9rem; color: var(--muted); padding: 11px 13px; border-radius: 11px;
+    background: var(--surface-2); border: 1px solid var(--border); display: flex; gap: 10px; align-items: flex-start;
+  }
+  .feature .points svg { width: 16px; height: 16px; flex: none; color: var(--accent); margin-top: 3px; }
+  .feature .points b { color: var(--text); font-weight: 600; }
+  .support-note { border-top: 1px solid var(--border); padding-top: 14px; font-size: .88rem !important; }
+
+  /* reveal */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* about + links */
+  .about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 34px; }
+  .about p + p { margin-top: 14px; }
+  .about p { color: var(--muted); }
+  .about p strong { color: var(--text); font-weight: 600; }
+  .toolbox { display: grid; gap: 14px; align-content: start; }
+  .toolbox h4 { font-family: var(--mono); font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); margin-bottom: 7px; font-weight: 500; }
+  .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .link {
+    display: flex; align-items: center; gap: 14px; padding: 18px; border-radius: 14px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    transition: transform .2s, border-color .2s;
+  }
+  .link:hover { text-decoration: none; transform: translateY(-3px); border-color: var(--accent); }
+  .link svg { width: 22px; height: 22px; color: var(--accent); flex: none; }
+  .link small { display: block; color: var(--muted); font-size: .82rem; }
+
+  footer { border-top: 1px solid var(--border); margin-top: 40px; padding: 30px 0 46px; color: var(--faint); font-size: .84rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 30px; justify-content: space-between; }
+  footer p { max-width: 62ch; }
+
+/* ================= flare ================= */
+  @property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+  @keyframes rot { to { --ang: 360deg; } }
+  ::selection { background: var(--pink); color: #fff; }
+  html { scrollbar-color: #3a3463 var(--bg); }
+
+  /* drifting aurora behind everything */
+  .aurora { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
+  .aurora i { position: absolute; border-radius: 50%; filter: blur(110px); will-change: transform; }
+  .aurora i:nth-child(1) { width: 54vw; height: 54vw; left: -16vw; top: -20vw; background: #6a35ff; opacity: .38; animation: drift1 26s ease-in-out infinite alternate; }
+  .aurora i:nth-child(2) { width: 44vw; height: 44vw; right: -16vw; top: 24vh; background: #ff2f86; opacity: .24; animation: drift2 32s ease-in-out infinite alternate; }
+  .aurora i:nth-child(3) { width: 52vw; height: 52vw; left: 20vw; bottom: -30vw; background: #0fb2ff; opacity: .24; animation: drift3 38s ease-in-out infinite alternate; }
+  .aurora i:nth-child(4) { width: 30vw; height: 30vw; right: 12vw; top: -14vw; background: #ff7a33; opacity: .16; animation: drift2 44s ease-in-out infinite alternate-reverse; }
+  @keyframes drift1 { to { transform: translate(14vw, 10vh) scale(1.15); } }
+  @keyframes drift2 { to { transform: translate(-12vw, -12vh) scale(.9); } }
+  @keyframes drift3 { to { transform: translate(-10vw, -14vh) scale(1.2); } }
+  .grain {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .09;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .spot {
+    position: fixed; left: 0; top: 0; width: 560px; height: 560px; margin: -280px 0 0 -280px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(164,123,255,.13), rgba(61,214,255,.05) 40%, transparent 65%);
+    pointer-events: none; z-index: 1; mix-blend-mode: screen;
+    transform: translate3d(var(--x, -999px), var(--y, -999px), 0);
+  }
+  @media (hover: none) { .spot { display: none; } }
+
+  .hero::after { display: none; }
+  .nav { background: color-mix(in srgb, var(--bg) 62%, transparent); }
+  .nav nav a.active { background: transparent; position: relative; }
+  .nav nav a.active::after { content: ""; position: absolute; left: 11px; right: 11px; bottom: 0; height: 2px; border-radius: 2px; background: var(--rainbow); }
+  .progress { background: var(--rainbow); box-shadow: 0 0 12px var(--pink); }
+  .theme:hover { color: var(--amber); border-color: var(--amber); transform: rotate(72deg) scale(1.08); box-shadow: 0 0 20px -4px var(--amber); }
+
+  h1 .grad { background: linear-gradient(100deg, var(--orange), var(--pink) 30%, var(--violet) 55%, var(--cyan) 80%, var(--orange)); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; animation: sheen 9s linear infinite; filter: drop-shadow(0 0 28px rgba(255,77,157,.28)); }
+  @keyframes sheen { to { background-position: -250% 0; } }
+  .typed b { color: var(--cyan); } .caret { background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
+  .btn { background: color-mix(in srgb, var(--surface) 80%, transparent); }
+  .btn:hover { border-color: var(--violet); box-shadow: 0 10px 30px -14px var(--violet); }
+  .btn.primary { background: linear-gradient(100deg, var(--orange), var(--pink)); border-color: transparent; color: #fff; box-shadow: 0 10px 34px -10px var(--pink); }
+  .btn.primary:hover { box-shadow: 0 14px 40px -8px var(--pink); border-color: transparent; }
+
+  .stat { border-left-color: var(--s); }
+  .stat b { background: linear-gradient(120deg, var(--s), #fff 130%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .stat:nth-child(1) { --s: var(--orange); } .stat:nth-child(2) { --s: var(--live); }
+  .stat:nth-child(3) { --s: var(--cyan); } .stat:nth-child(4) { --s: var(--violet); }
+
+  .sec-head .no { background: var(--rainbow); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 700; }
+  .sec-head::after { content: ""; flex: 1; height: 1px; min-width: 40px; align-self: center; background: linear-gradient(90deg, var(--border), transparent); }
+
+  /* tech ticker */
+  .marquee { overflow: hidden; border-block: 1px solid var(--border); padding: 14px 0; background: rgba(255,255,255,.018);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .track { display: flex; width: max-content; animation: slide 46s linear infinite; }
+  .marquee:hover .track { animation-play-state: paused; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+  .track span { font-family: var(--mono); font-size: .86rem; letter-spacing: .04em; margin-right: 34px; white-space: nowrap; color: var(--muted); }
+  .track span::before { content: "✦"; margin-right: 34px; color: var(--k); }
+  .track span:nth-child(5n+1) { --k: var(--orange); } .track span:nth-child(5n+2) { --k: var(--pink); }
+  .track span:nth-child(5n+3) { --k: var(--violet); } .track span:nth-child(5n+4) { --k: var(--cyan); } .track span:nth-child(5n) { --k: var(--lime); }
+
+  /* colour-coded cards */
+  .card[data-cat~="hw"] { --c: var(--pink); }
+  .card[data-cat~="auto"] { --c: var(--lime); }
+  .card[data-cat~="web"] { --c: var(--cyan); }
+  .card[data-cat~="apple"] { --c: var(--violet); }
+  .card.feature { --c: var(--orange); }
+  .card {
+    background: linear-gradient(165deg, color-mix(in srgb, var(--c) 9%, var(--surface)), var(--surface) 55%);
+    border-color: color-mix(in srgb, var(--c) 14%, var(--border));
+    transform-style: preserve-3d;
+  }
+  .card::before { background: radial-gradient(440px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--c) 22%, transparent), transparent 60%); }
+  .card::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none;
+    background: conic-gradient(from var(--ang), transparent 0 55%, var(--c) 78%, #fff 86%, var(--c) 92%, transparent 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+    opacity: 0; transition: opacity .35s; animation: rot 3.6s linear infinite;
+  }
+  .card:hover::after { opacity: 1; }
+  .card.done { transition: transform .18s ease-out, border-color .25s, box-shadow .3s, opacity .3s; transition-delay: 0s; }
+  .card:hover {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-5px);
+    border-color: color-mix(in srgb, var(--c) 40%, var(--border));
+    box-shadow: 0 26px 60px -30px var(--c), 0 0 0 1px color-mix(in srgb, var(--c) 10%, transparent);
+  }
+  .icon { color: var(--c); background: color-mix(in srgb, var(--c) 12%, var(--surface-2)); border-color: color-mix(in srgb, var(--c) 30%, var(--border)); transition: box-shadow .3s, transform .3s; }
+  .card:hover .icon { box-shadow: 0 0 26px -4px var(--c); transform: scale(1.06) rotate(-4deg); }
+  .go { color: var(--c); }
+  .stack span { transition: color .2s, border-color .2s; }
+  .card:hover .stack span { border-color: color-mix(in srgb, var(--c) 28%, var(--border)); color: var(--text); }
+
+  .feature::after { opacity: .9; background: conic-gradient(from var(--ang), var(--orange), var(--pink), var(--violet), var(--cyan), var(--orange)); animation-duration: 8s; }
+  .feature { box-shadow: 0 40px 90px -50px var(--pink); background: linear-gradient(150deg, color-mix(in srgb, var(--orange) 10%, var(--surface)), var(--surface) 45%, color-mix(in srgb, var(--violet) 10%, var(--surface))); }
+  .feature .icon { box-shadow: 0 0 34px -6px var(--orange); }
+  .feature .points li:nth-child(1) svg { color: var(--orange); } .feature .points li:nth-child(2) svg { color: var(--pink); }
+  .feature .points li:nth-child(3) svg { color: var(--violet); } .feature .points li:nth-child(4) svg { color: var(--cyan); }
+  .feature .points li { background: color-mix(in srgb, var(--surface-2) 70%, transparent); transition: transform .2s, border-color .2s; }
+  .feature .points li:hover { transform: translateX(4px); border-color: var(--faint); }
+
+  /* chips */
+  .chip { background: color-mix(in srgb, var(--surface) 80%, transparent); display: inline-flex; align-items: center; }
+  .chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--c); margin-right: 8px; box-shadow: 0 0 8px var(--c); }
+  .chip[data-f="live"] { --c: var(--live); } .chip[data-f="apple"] { --c: var(--violet); } .chip[data-f="web"] { --c: var(--cyan); }
+  .chip[data-f="auto"] { --c: var(--lime); } .chip[data-f="hw"] { --c: var(--pink); }
+  .chip:hover { color: var(--c); border-color: var(--c); }
+  .chip[aria-pressed="true"] { background: var(--c); border-color: var(--c); color: #0b0914; font-weight: 600; box-shadow: 0 0 26px -6px var(--c); }
+  .chip[aria-pressed="true"]::before { background: #0b0914; box-shadow: none; }
+  .search input { background: color-mix(in srgb, var(--surface) 80%, transparent); transition: border-color .2s, box-shadow .2s; }
+  .search input:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(61,214,255,.18); }
+
+  .toolbox > div:nth-child(1) .stack span { border-color: color-mix(in srgb, var(--violet) 35%, var(--border)); }
+  .toolbox > div:nth-child(2) .stack span { border-color: color-mix(in srgb, var(--cyan) 35%, var(--border)); }
+  .toolbox > div:nth-child(3) .stack span { border-color: color-mix(in srgb, var(--orange) 35%, var(--border)); }
+  .toolbox > div:nth-child(4) .stack span { border-color: color-mix(in srgb, var(--lime) 35%, var(--border)); }
+  .about p strong { background: linear-gradient(transparent 62%, color-mix(in srgb, var(--violet) 45%, transparent) 62%); }
+
+  .link { background: linear-gradient(150deg, color-mix(in srgb, var(--c) 10%, var(--surface)), var(--surface) 60%); }
+  .link:nth-child(1) { --c: var(--violet); } .link:nth-child(2) { --c: var(--cyan); } .link:nth-child(3) { --c: var(--amber); }
+  .link svg { color: var(--c); transition: transform .3s; }
+  .link:hover { border-color: var(--c); box-shadow: 0 20px 44px -26px var(--c); }
+  .link:hover svg { transform: scale(1.15) rotate(-6deg); }
+
+  .wordmark {
+    font-size: clamp(2.6rem, 12.5vw, 10.5rem); font-weight: 800; letter-spacing: -.055em; line-height: 1; text-align: center; white-space: nowrap;
+    background: var(--rainbow); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+    opacity: .3; padding: 10px 0 26px; user-select: none; animation: sheen 14s linear infinite;
+  }
+  footer { background: linear-gradient(to bottom, transparent, rgba(7,6,13,.7)); overflow: hidden; }
+
+  @media (max-width: 760px) {
+    .nav nav a:not(.keep) { display: none; }
+    .hero .wrap { padding-top: 64px; padding-bottom: 64px; }
+    #sky { opacity: .55; }
+    .stats { grid-template-columns: repeat(2, 1fr); row-gap: 20px; }
+    .feature, .about { grid-template-columns: 1fr; }
+    .feature { padding: 22px; }
+    .search { margin-left: 0; width: 100%; }
+    .search input { width: 100%; }
+    .grid { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <h1>Jason Rathjen</h1>
-    <p class="tagline">Indie developer &amp; serial tinkerer.</p>
-  </header>
+<a class="skip" href="#work">Skip to projects</a>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="spot" id="spot" aria-hidden="true"></div>
 
-  <section>
-    <p>I like building things — apps, tools, automations, and the occasional
-    project that exists purely because I wondered if it would work. Everything
-    here is self-funded tinkering, made because it seemed worth making.</p>
-  </section>
+<!-- inline icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="i-arrow" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></g>
+    <g id="i-lock" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g>
+    <g id="i-check" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></g>
+    <g id="i-tv" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="m8 3 4 4 4-4"/></g>
+    <g id="i-mail" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g>
+    <g id="i-notch" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M9 4v1.5a1.5 1.5 0 0 0 1.5 1.5h3A1.5 1.5 0 0 0 15 5.5V4M8 21h8"/></g>
+    <g id="i-replay" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.6-5.9L4 8.5"/><path d="M4 4v4.5h4.5M12 8v4l3 2"/></g>
+    <g id="i-cloud" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><path d="M8 2v1M2 8h1M3.8 3.8l.7.7M7 19h10a4 4 0 0 0 .5-8 5.5 5.5 0 0 0-10.4 1.6A3.2 3.2 0 0 0 7 19Z"/></g>
+    <g id="i-trophy" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4ZM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6"/></g>
+    <g id="i-book" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4ZM9 9h6M9 13h4"/></g>
+    <g id="i-home" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-7 9 7v9H3v-9ZM10 20v-6h4v6"/></g>
+    <g id="i-send" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7Z"/></g>
+    <g id="i-box" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3ZM4 7.5l8 4.5 8-4.5M12 12v9"/></g>
+    <g id="i-chip" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></g>
+    <g id="i-layers" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 13l9 5 9-5"/></g>
+    <g id="i-store" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1-5H5L4 9ZM5 9v11h14V9M9 20v-6h6v6"/></g>
+    <g id="i-hat" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a8 8 0 0 1 16 0M2 15h15c2 0 4 1 5 3-3-1-6-1-9-1H2v-2Z"/></g>
+    <g id="i-rss" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a14 14 0 0 1 14 14M5 11a8 8 0 0 1 8 8"/><circle cx="6" cy="18" r="1.4" fill="currentColor"/></g>
+    <g id="i-gh" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.1-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.900 3.900 0 0 1 1-2.700c-.1-.3-.5-1.300.1-2.700 0 0 .8-.3 2.800 1a9.600 9.600 0 0 1 5 0c1.900-1.300 2.800-1 2.800-1 .6 1.400.2 2.400.1 2.700a3.900 3.900 0 0 1 1 2.700c0 3.900-2.300 4.700-4.600 5 .4.300.7.900.7 1.900V21c0 .3.200.600.700.500A10 10 0 0 0 12 2Z"/></g>
+    <g id="i-coffee" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V9ZM17 10h1.5a2.500 2.500 0 0 1 0 5H17M8 3v2M12 3v2"/></g>
+  </defs>
+</svg>
 
-  <section id="perigee">
-    <h2>Perigee</h2>
-    <div class="card">
-      <div class="app-head">
-        <img src="perigee-icon.png" alt="Perigee app icon" width="56" height="56">
-        <div>
-          <div class="name">Perigee</div>
-          <div class="status">Native iOS client for Hermes agents — in TestFlight, App Store planned</div>
-        </div>
-      </div>
-      <p>Your agent runs on your own machine; Perigee is the moment it comes
-      nearest. Chat with your Hermes from your phone — streaming replies, tool
-      activity, approvals, files, voice — with no accounts, no telemetry, and
-      no middleman servers. Your key goes in the iOS Keychain and your words go
-      to your own hardware, nowhere else.</p>
-      <p class="support-note" id="support"><strong>Support:</strong> questions,
-      bug reports, and ideas are genuinely welcome —
-      email <a href="mailto:jasontrathjen@gmail.com">jasontrathjen@gmail.com</a>.
-      There is no telemetry, so if something breaks, telling me is how it gets
-      fixed.</p>
+<div class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Jason Rathjen, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="2"/>
+        <circle class="sat" cx="16" cy="5" r="4" fill="var(--accent)"/>
+      </svg>
+      <span>Jason Rathjen</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#perigee">Perigee</a>
+      <a href="#work" class="keep">Projects</a>
+      <a href="#about">About</a>
+      <a href="#links" class="keep">Contact</a>
+    </nav>
+    <button class="theme" id="warp" type="button" aria-label="Launch a meteor shower" title="Make a wish">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.6L21 11l-6.800 2.400L12 20l-2.200-6.600L3 11l6.800-2.400L12 2Z"/></svg>
+    </button>
+    <div class="progress" id="progress"></div>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="eyebrow"><span class="pulse"></span> Indie developer · Iowa · shipping in the evenings</div>
+    <h1>I build things to see <span class="grad">if they'll work.</span></h1>
+    <p class="lede">I'm <strong>Jason Rathjen</strong>. Native Apple apps, small-business storefronts,
+    automations that run while I sleep, and the occasional project involving a soldering iron.
+    Everything here is self-funded tinkering.</p>
+    <p class="typed" aria-hidden="true">$ currently building <b id="typed"></b><span class="caret"></span></p>
+    <div class="cta">
+      <a class="btn primary" href="#work">See the projects
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+      </a>
+      <a class="btn" href="https://github.com/jtrathjen" rel="me"><svg viewBox="0 0 24 24"><use href="#i-gh"/></svg> GitHub</a>
     </div>
-  </section>
+    <div class="stats" id="stats" aria-label="Project counts">
+      <div class="stat"><b data-count="all">0</b><span>projects on this page</span></div>
+      <div class="stat"><b data-count="live">0</b><span>live on the web</span></div>
+      <div class="stat"><b data-count="beta">0</b><span>in beta testing</span></div>
+      <div class="stat"><b data-count="apple">0</b><span>apps for Apple devices</span></div>
+    </div>
+  </div>
+</header>
 
-  <section id="links">
-    <h2>Elsewhere</h2>
-    <ul class="links">
-      <li><a href="https://github.com/jtrathjen">GitHub</a> — code and projects</li>
-      <li><a href="https://buymeacoffee.com/jasonrathjen">Buy me a coffee</a> — if something I made earned its place</li>
-      <li><a href="mailto:jasontrathjen@gmail.com">Email</a> — the direct line</li>
-    </ul>
-  </section>
+<div class="marquee" aria-hidden="true"><div class="track"><span>Swift 6</span><span>SwiftUI</span><span>TypeScript</span><span>React Native</span><span>Cloudflare Workers</span><span>Svelte</span><span>Python</span><span>SQLite</span><span>GitHub Actions</span><span>Home Assistant</span><span>KiCad</span><span>Blender</span><span>tvOS</span><span>Tailwind</span><span>Expo</span><span>Swift 6</span><span>SwiftUI</span><span>TypeScript</span><span>React Native</span><span>Cloudflare Workers</span><span>Svelte</span><span>Python</span><span>SQLite</span><span>GitHub Actions</span><span>Home Assistant</span><span>KiCad</span><span>Blender</span><span>tvOS</span><span>Tailwind</span><span>Expo</span></div></div>
 
-  <footer>
-    <p>Hermes is open-source agent software; Perigee is an independent client
-    for it and is not affiliated with any other product or company.</p>
-  </footer>
+<main>
+
+<section id="perigee">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="no">01</span><h2>Featured: Perigee</h2></div>
+    <p class="sec-sub reveal">The app this site started with.</p>
+
+    <article class="card feature reveal" data-cat="apple" data-status="beta" data-name="perigee hermes ios agent chat">
+      <div style="display:grid;gap:14px">
+        <div class="card-top">
+          <div class="icon" style="width:60px;height:60px;border-radius:14px"><img src="perigee-icon.png" alt="Perigee app icon" width="60" height="60"></div>
+          <div>
+            <h3>Perigee</h3>
+            <div class="kind">Native iOS client for Hermes agents</div>
+          </div>
+          <span class="badge b-beta">TestFlight</span>
+        </div>
+        <p>Your agent runs on your own machine; Perigee is the moment it comes
+        nearest. Chat with your Hermes from your phone, with streaming replies, tool
+        activity, approvals, files and voice. No accounts, no telemetry, and
+        no middleman servers. Your key goes in the iOS Keychain and your words go
+        to your own hardware, nowhere else.</p>
+        <div class="stack"><span>React Native</span><span>Expo</span><span>TypeScript</span><span>Swift modules</span><span>Tailscale</span><span>Cloudflare Workers</span></div>
+        <p class="support-note" id="support"><strong>Support:</strong> questions,
+        bug reports, and ideas are genuinely welcome. Email
+        <a href="mailto:jasontrathjen@gmail.com">jasontrathjen@gmail.com</a>.
+        There is no telemetry, so if something breaks, telling me is how it gets fixed.</p>
+      </div>
+      <ul class="points">
+        <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><span><b>Private by construction.</b> Traffic rides your own tailnet; the gateway is never exposed to the internet.</span></li>
+        <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><span><b>Streaming everything.</b> Replies, tool calls and approvals arrive as they happen.</span></li>
+        <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><span><b>Feels native.</b> Live Activities and push, built with Swift modules where React Native runs out.</span></li>
+        <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><span><b>Status:</b> in TestFlight, App Store release planned.</span></li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="no">02</span><h2>Projects</h2></div>
+    <p class="sec-sub reveal">What I've been working on lately. If it's public there's a link.
+    If it's private or still cooking, you get the short version.</p>
+
+    <div class="filters reveal" role="group" aria-label="Filter projects">
+      <button class="chip" type="button" data-f="all" aria-pressed="true">All<i></i></button>
+      <button class="chip" type="button" data-f="live" aria-pressed="false">Live<i></i></button>
+      <button class="chip" type="button" data-f="apple" aria-pressed="false">Apple apps<i></i></button>
+      <button class="chip" type="button" data-f="web" aria-pressed="false">Web<i></i></button>
+      <button class="chip" type="button" data-f="auto" aria-pressed="false">Automation<i></i></button>
+      <button class="chip" type="button" data-f="hw" aria-pressed="false">Hardware<i></i></button>
+      <label class="search">
+        <span class="skip">Search projects</span>
+        <input id="q" type="search" placeholder="Search projects or tech" autocomplete="off">
+        <kbd>/</kbd>
+      </label>
+    </div>
+
+    <div class="grid" id="grid">
+
+      <article class="card reveal" data-cat="web" data-status="live">
+        <div class="card-top">
+          <div class="icon"><svg viewBox="0 0 24 24"><use href="#i-store"/></svg></div>
+          <div><h3>Everstack Studio</h3><div class="kind">Storefront for my digital-product studio</div></div>
+          <span class="badge b-live">Live</span>
+        </div>
+        <p>The public home of Everstack Studio: products, content and forms, running at the edge.
+        Form submissions land in a database, the admin sits behind an access gateway, and everything
+        is rate limited.</p>
+        <div class="stack"><span>TanStack Start</span><span>React 19</span><span>Tailwind 4</span><span>Cloudflare Workers</span><span>D1</span><span>R2</span></div>
+        <div class="card-foot"><a class="go" href="https://everstackstudio.com">everstackstudio.com <svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a></div>
+      </article>
+
+      <article class="card reveal" data-cat="web" data-status="live">
+        <div class="card-top">
+          <div class="icon"><svg viewBox="0 0 24 24"><use href="#i-hat"/></svg></div>
+          <div><h3>Level B Supply Co.</h3><div class="kind">Patch hats and laser-engraving files</div></div>
+          <span class="badge b-live">Live</span>
+        </div>
+        <p>An Iowa maker shop I run, with a site I built from scratch. Pages are generated from JSON,
+        checkout runs in serverless functions, and paid digital files are released from private
+        storage only after the payment is verified.</p>
+        <div class="stack"><span>Static HTML</span><span>Cloudflare Pages</span><span>Pages Functions</span><span>R2</span><span>Stripe</span></div>
+        <div class="card-foot"><a class="go" href="https://levelbsupply.com">levelbsupply.com <svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a></div>
+      </article>
+
+      <article class="card reveal" data-cat="auto" data-status="live">
+        <div class="card-top">
+          <div class="icon"><svg viewBox="0 0 24 24"><use href="#i-rss"/></svg></div>
+          <div><h3>everstack-pins</h3><div class="kind">Drip-scheduled Pinterest feeds</div></div>
+          <span class="badge b-live">Open source</span>
+        </div>
+        <p>A tiny publishing pipeline. Approved pins live in one JSON file with a publish date;
+        a daily GitHub Action builds an RSS feed per board with only the pins whose date has
+        arrived, and Pinterest picks them up on its own.</p>
+        <div class="stack"><span>Python</span><span>GitHub Actions</span><span>GitHub Pages</span><span>RSS</span></div>
+        <div class="card-foot"><a class="go" href="https://github.com/jtrathjen/everstack-pins">View the code <svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a></div>
+      </article>
+
+      <article class="card reveal" data-cat="apple" data-status="beta">
+        <div class="card-top">
+          <div class="icon"><svg viewBox="0 0 24 24"><use href="#i-tv"/></svg></div>
+          <div><h3>Rooftop TV</h3><div class="kind">Your antenna, anywhere</div></div>
+          <span class="badge b-beta">TestFlight</span>
+        </div>
+        <p>Watch live over-the-air TV from a home HDHomeRun tuner on iPhone, iPad and Apple TV,
+        from wherever you are. A small relay at home transcodes to HLS and reaches the outside
+        through a tunnel, so no ports are opened. Devices pair by QR code.</p>
+        <div class="stack"><span>Swift 6</span><span>SwiftUI</span><span>tvOS</span><span>Hummingbird</span><span>ffmpeg</span><span>Cloudflare Tunnel</span></div>
+        <div class="card-foot"><span class="lock"><svg viewBox="0 0 24 24"><use href="#i-lock"/></svg> Private beta</span></div>
+      </article>
+
+      <article class="card reveal" data-cat="apple" data-status="beta">
+        <div class="card-top">
+          <div class="icon"><svg viewBox="0 0 24 24"><use href="#i-notch"/></svg></div>
+          <div><h3>Cue</h3><div class="kind">A context bar that lives in the Mac notch</div></div>
+          <span class="badge b-beta">Private beta</span>
+        </div>
+        <p>Shows the one next action, a focus timer, upcoming meetings and music controls, right
+        where the notch already is. Local-first to the point that the build fails if the app
+        makes a network call.</p>
+        <div class="stack"><span>Swift</span><span>SwiftUI</span><span>AppKit</span><span>EventKit</span><span>FSEvents</span></div>
+        <div class="card-foot"><span class="lock"><svg viewBox="0 0 24 24"><use href="#i-lock"/></svg> Private repo</span></div>
+      </article>
+
+      <article class="card reveal" data-cat="apple" data-status="dev">
+        <div class="card-top">
+          <div class="icon"><svg viewBox="0 0 24 24"><use href="#i-mail"/></svg></div>
+          <div><h3>Umbrik <small class="kind">(working name)</small></h3><div class="kind">A private, native mail client</div></div>
+          <span class="badge b-dev">In development</span>
+        </div>
+        <p>Mail for iPhone, iPad and Mac with no ads and no tracking. Remote images are blocked,
+        tracking links are cleaned, and push goes through a blind relay that never sees message
+        content. Early days: technical spikes are underway.</p>
+        <div class="stack"><span>Swift 6</span><span>SwiftUI</span><span>GRDB</span><span>IMAP</span><span>JMAP</span></div>
+        <div class="card-foot"><span class="lock"><svg viewBox="0 0 24 24"><use href="#i-lock"/></svg> Not public yet</span></div>
+      </article>
+
+      <article class="card reveal" data-cat="apple" data-status="dev">
+        <div class="card-top">
+          <div class="icon"><svg viewBox="0 0 24 24"><use href="#i-replay"/></svg></div>
+          <div><h3>ReplayMirror <small class="kind">(working name)</small></h3><div class="kind">Instant replay for practice reps</div></div>
+          <span class="badge b-dev">In development</span>
+        </div>
+        <p>A two-screen training mirror for iPhone Duo: a live preview on one screen and a delayed
+        replay of your last rep on the other, so you can watch what you just did without touching
+        anything. Clips stay on the device.</p>
+        <div class="stack"><span>Swift</span><span>SwiftUI</span><span>AVFoundation</span><span>GitHub Actions</span></div>
+        <div class="card-foot"><span class="lock"><svg viewBox="0 0 24 24"><use href="#i-lock"/></svg> Private repo</span></div>
+      </article>
+
+      <article class="card reveal" data-cat="web hw" data-status="tool">
+        <div class="card-top">
+          <div class="icon"><svg viewBox="0 0 24 24"><use href="#i-cloud"/></svg></div>
+          <div><h3>Skyline</h3><div class="kind">Weather station dashboard</div></div>
+          <span class="badge b-tool">Personal tool</span>
+        </div>
+        <p>A customizable touchscreen display for a Tempest weather station, running as a kiosk on a
+        Raspberry Pi. Listens to the station on the local network for three-second wind updates,
+        and the background sky follows the real sun.</p>
+        <div class="stack"><span>TypeScript</span><span>Svelte</span><span>Node</span><span>SQLite</span><span>WebSocket</span><span>Raspberry Pi</span></div>
+        <div class="card-foot"><span class="lock"><svg viewBox="0 0 24 24"><use href="#i-lock"/></svg> Runs at my house</span></div>
+      </article>
+
+      <article class="card reveal" data-cat="web" data-status="tool">
+        <div class="card-top">
+          <div class="icon"><svg viewBox="0 0 24 24"><use href="#i-home"/></svg></div>
+          <div><h3>Showroom</h3><div class="kind">A 3D house for Home Assistant</div></div>
+          <span class="badge b-tool">Personal tool</span>
+        </div>
+        <p>A custom Home Assistant card that shows a rendered model of the house, with each room
+        glowing when its lights are on. The house was modeled in Blender; the card is driven
+        entirely by entity state.</p>
+        <div class="stack"><span>TypeScript</span><span>Lit</span><span>Vite</span><span>Blender</span><span>Home Assistant</span></div>
+        <div class="card-foot"><span class="lock"><svg viewBox="0 0 24 24"><use href="#i-lock"/></svg> Runs at my house</span></div>
+      </article>
+
+      <article class="card reveal" data-cat="web" data-status="tool">
+        <div class="card-top">
+          <div class="icon"><svg viewBox="0 0 24 24"><use href="#i-trophy"/></svg></div>
+          <div><h3>Playsheet</h3><div class="kind">Fantasy football command center</div></div>
+          <span class="badge b-tool">Personal tool</span>
+        </div>
+        <p>A draft board that follows the live draft room, a weekly lineup optimizer, and a
+        backtest across six seasons to keep the model honest. Built for exactly one league: mine.</p>
+        <div class="stack"><span>TypeScript</span><span>Electron</span><span>Vite</span><span>Tailwind</span><span>Vitest</span></div>
+        <div class="card-foot"><span class="lock"><svg viewBox="0 0 24 24"><use href="#i-lock"/></svg> Private repo</span></div>
+      </article>
+
+      <article class="card reveal" data-cat="apple web" data-status="tool">
+        <div class="card-top">
+          <div class="icon"><svg viewBox="0 0 24 24"><use href="#i-book"/></svg></div>
+          <div><h3>EZBooks</h3><div class="kind">Local-first bookkeeping</div></div>
+          <span class="badge b-tool">Personal tool</span>
+        </div>
+        <p>The bookkeeping app I wanted for my own small business: receipts, an inbox to triage,
+        and tax-time reports. A Mac app with an iPhone companion on the way. The data never
+        leaves the Mac.</p>
+        <div class="stack"><span>TypeScript</span><span>SQLite</span><span>Playwright</span><span>macOS</span><span>iOS</span></div>
+        <div class="card-foot"><span class="lock"><svg viewBox="0 0 24 24"><use href="#i-lock"/></svg> Private repo</span></div>
+      </article>
+
+      <article class="card reveal" data-cat="auto" data-status="tool">
+        <div class="card-top">
+          <div class="icon"><svg viewBox="0 0 24 24"><use href="#i-send"/></svg></div>
+          <div><h3>Everstack Social</h3><div class="kind">Approval-first social publishing</div></div>
+          <span class="badge b-tool">In daily use</span>
+        </div>
+        <p>Nothing posts without a human yes. Posts move through pending, approved, scheduled and
+        published, and an unclear result is never retried blindly. Also renders the cards and
+        assembles the reels.</p>
+        <div class="stack"><span>Python</span><span>GitHub Actions</span><span>Meta Graph API</span></div>
+        <div class="card-foot"><span class="lock"><svg viewBox="0 0 24 24"><use href="#i-lock"/></svg> Private repo</span></div>
+      </article>
+
+      <article class="card reveal" data-cat="auto" data-status="dev">
+        <div class="card-top">
+          <div class="icon"><svg viewBox="0 0 24 24"><use href="#i-layers"/></svg></div>
+          <div><h3>Everstack product pipeline</h3><div class="kind">Workbooks built like software</div></div>
+          <span class="badge b-dev">In development</span>
+        </div>
+        <p>Everstack's planners and workbooks for home, money, work and AI are generated from source
+        by build scripts, with shared brand tokens, repeatable output and hashed release
+        candidates. Offline products, no macros, no network calls.</p>
+        <div class="stack"><span>Python</span><span>XLSX generation</span><span>Make</span><span>QA reports</span></div>
+        <div class="card-foot"><span class="lock"><svg viewBox="0 0 24 24"><use href="#i-lock"/></svg> Private repos</span></div>
+      </article>
+
+      <article class="card reveal" data-cat="hw" data-status="dev">
+        <div class="card-top">
+          <div class="icon"><svg viewBox="0 0 24 24"><use href="#i-chip"/></svg></div>
+          <div><h3>LED shadowbox</h3><div class="kind">Laser-cut art with its own circuit board</div></div>
+          <span class="badge b-dev">On the bench</span>
+        </div>
+        <p>A layered, laser-cut shadowbox lit from inside. I designed the LED driver and battery
+        board, and wrote the firmware for the tiny microcontroller that runs it.</p>
+        <div class="stack"><span>C</span><span>ATtiny1614</span><span>KiCad</span><span>Laser cutting</span></div>
+        <div class="card-foot"><span class="lock"><svg viewBox="0 0 24 24"><use href="#i-lock"/></svg> Physical object, no repo</span></div>
+      </article>
+
+      <article class="card reveal" data-cat="hw" data-status="dev">
+        <div class="card-top">
+          <div class="icon"><svg viewBox="0 0 24 24"><use href="#i-box"/></svg></div>
+          <div><h3>3D-printed hockey mask</h3><div class="kind">Modeled, sliced, printed</div></div>
+          <span class="badge b-dev">On the bench</span>
+        </div>
+        <p>A wearable mask modeled in Blender and printed at home. No code in this one, just a lot
+        of test prints.</p>
+        <div class="stack"><span>Blender</span><span>3D printing</span></div>
+        <div class="card-foot"><span class="lock"><svg viewBox="0 0 24 24"><use href="#i-lock"/></svg> Physical object, no repo</span></div>
+      </article>
+
+    </div>
+    <p class="empty" id="empty">Nothing matches that. <a href="#work" id="reset">Clear the filter</a></p>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="no">03</span><h2>About</h2></div>
+    <div class="about">
+      <div class="reveal">
+        <p>I like building things: apps, tools, automations, and the occasional
+        project that exists purely because I wondered if it would work.</p>
+        <p>A few habits show up in almost everything here. <strong>Local-first</strong>: your data
+        stays on your hardware whenever that's possible. <strong>No telemetry</strong>: if I want to
+        know how something is going, I ask. <strong>Human in the loop</strong>: automations wait for
+        a yes before they do anything public.</p>
+        <p>Most of this runs on a Mac mini in my house, a pile of Cloudflare Workers, and
+        stubbornness.</p>
+      </div>
+      <div class="toolbox reveal" style="--d:120ms">
+        <div><h4>Apple platforms</h4><div class="stack"><span>Swift 6</span><span>SwiftUI</span><span>AppKit</span><span>tvOS</span><span>React Native</span><span>Expo</span></div></div>
+        <div><h4>Web</h4><div class="stack"><span>TypeScript</span><span>React</span><span>Svelte</span><span>Lit</span><span>Tailwind</span><span>Electron</span></div></div>
+        <div><h4>Edge and data</h4><div class="stack"><span>Cloudflare Workers</span><span>Pages</span><span>D1</span><span>R2</span><span>SQLite</span><span>Supabase</span></div></div>
+        <div><h4>Automation and making</h4><div class="stack"><span>Python</span><span>GitHub Actions</span><span>Home Assistant</span><span>KiCad</span><span>Blender</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="links">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="no">04</span><h2>Elsewhere</h2></div>
+    <p class="sec-sub reveal">The direct lines.</p>
+    <div class="links">
+      <a class="link reveal" href="https://github.com/jtrathjen" rel="me">
+        <svg viewBox="0 0 24 24"><use href="#i-gh"/></svg>
+        <span><b>GitHub</b><small>Code and projects</small></span>
+      </a>
+      <a class="link reveal" style="--d:80ms" href="mailto:jasontrathjen@gmail.com">
+        <svg viewBox="0 0 24 24"><use href="#i-mail"/></svg>
+        <span><b>Email</b><small>jasontrathjen@gmail.com</small></span>
+      </a>
+      <a class="link reveal" style="--d:160ms" href="https://buymeacoffee.com/jasonrathjen">
+        <svg viewBox="0 0 24 24"><use href="#i-coffee"/></svg>
+        <span><b>Buy me a coffee</b><small>If something I made earned its place</small></span>
+      </a>
+    </div>
+  </div>
+</section>
+
 </main>
+
+<footer>
+  <div class="wordmark" aria-hidden="true">see if it works.</div>
+  <div class="wrap">
+    <p>Hermes is open-source agent software; Perigee is an independent client
+    for it and is not affiliated with any other product or company. Other product names belong to
+    their owners.</p>
+    <p>No trackers, no cookies, no external requests. One HTML file.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---- counts, filters, search ---- */
+  var cards = $$('article.card');
+  var gridCards = $$('#grid .card');
+  var has = function (c, f) {
+    if (f === 'all') return true;
+    if (f === 'live') return c.dataset.status === 'live';
+    return (' ' + c.dataset.cat + ' ').indexOf(' ' + f + ' ') > -1;
+  };
+  var totals = {
+    all: cards.length,
+    live: cards.filter(function (c) { return c.dataset.status === 'live'; }).length,
+    beta: cards.filter(function (c) { return c.dataset.status === 'beta'; }).length,
+    apple: cards.filter(function (c) { return has(c, 'apple'); }).length
+  };
+  $$('.chip').forEach(function (ch) {
+    $('i', ch).textContent = gridCards.filter(function (c) { return has(c, ch.dataset.f); }).length;
+  });
+
+  var filter = 'all', q = '';
+  function apply() {
+    var shown = 0;
+    gridCards.forEach(function (c) {
+      var ok = has(c, filter) && (!q || c.textContent.toLowerCase().indexOf(q) > -1);
+      c.classList.toggle('hide', !ok);
+      if (ok) { shown++; c.classList.add('in', 'done'); }
+    });
+    $('#empty').style.display = shown ? 'none' : 'block';
+  }
+  $$('.chip').forEach(function (ch) {
+    ch.addEventListener('click', function () {
+      filter = ch.dataset.f;
+      $$('.chip').forEach(function (o) { o.setAttribute('aria-pressed', String(o === ch)); });
+      apply();
+    });
+  });
+  var input = $('#q');
+  input.addEventListener('input', function () { q = input.value.trim().toLowerCase(); apply(); });
+  $('#reset').addEventListener('click', function () {
+    input.value = ''; q = ''; $('.chip[data-f="all"]').click();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && document.activeElement !== input && !e.metaKey && !e.ctrlKey) {
+      e.preventDefault(); input.focus(); input.scrollIntoView({ block: 'center' });
+    } else if (e.key === 'Escape' && document.activeElement === input) {
+      input.value = ''; q = ''; apply(); input.blur();
+    }
+  });
+
+  /* ---- stat count-up ---- */
+  function countUp(el, to) {
+    if (reduce) { el.textContent = to; return; }
+    var start = null;
+    requestAnimationFrame(function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / 900, 1);
+      el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    });
+  }
+  $$('[data-count]').forEach(function (el) { countUp(el, totals[el.dataset.count]); });
+
+  /* ---- typed line ---- */
+  var names = $$('#grid .card[data-status="beta"] h3, #grid .card[data-status="dev"] h3').map(function (h) {
+    return h.firstChild.textContent.trim();
+  });
+  names.unshift('Perigee');
+  var typed = $('#typed');
+  if (reduce) { typed.textContent = names.slice(0, 3).join(', '); }
+  else {
+    var ni = 0, ci = 0, del = false;
+    (function tick() {
+      var w = names[ni];
+      ci += del ? -1 : 1;
+      typed.textContent = w.slice(0, ci);
+      var wait = del ? 32 : 68;
+      if (!del && ci === w.length) { del = true; wait = 1500; }
+      else if (del && ci === 0) { del = false; ni = (ni + 1) % names.length; wait = 280; }
+      setTimeout(tick, wait);
+    })();
+  }
+
+  /* ---- reveal on scroll ---- */
+  var revs = $$('.reveal');
+  function settle(el) { el.classList.add('done'); el.style.setProperty('--d', '0ms'); }
+  if (reduce || !('IntersectionObserver' in window)) revs.forEach(function (r) { r.classList.add('in'); settle(r); });
+  else {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e, i) {
+        if (!e.isIntersecting) return;
+        if (!e.target.style.getPropertyValue('--d')) e.target.style.setProperty('--d', (i % 4) * 70 + 'ms');
+        e.target.classList.add('in'); io.unobserve(e.target);
+        setTimeout(function () { settle(e.target); }, 1000);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    revs.forEach(function (r) { io.observe(r); });
+  }
+
+  /* ---- card cursor glow + 3D tilt ---- */
+  cards.forEach(function (c) {
+    var k = c.classList.contains('feature') ? 1.2 : 5;
+    c.addEventListener('pointermove', function (e) {
+      var r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      c.style.setProperty('--mx', x + 'px');
+      c.style.setProperty('--my', y + 'px');
+      if (reduce || e.pointerType === 'touch') return;
+      c.style.setProperty('--ry', ((x / r.width - 0.5) * 2 * k).toFixed(2) + 'deg');
+      c.style.setProperty('--rx', ((0.5 - y / r.height) * 2 * k).toFixed(2) + 'deg');
+    });
+    c.addEventListener('pointerleave', function () { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
+  });
+
+  /* ---- cursor spotlight ---- */
+  var spot = $('#spot'), spx = 0, spy = 0, spq = false;
+  addEventListener('pointermove', function (e) {
+    spx = e.clientX; spy = e.clientY;
+    if (spq) return; spq = true;
+    requestAnimationFrame(function () { spot.style.setProperty('--x', spx + 'px'); spot.style.setProperty('--y', spy + 'px'); spq = false; });
+  }, { passive: true });
+
+  /* ---- nav: progress + active section ---- */
+  var nav = $('#nav'), bar = $('#progress');
+  var navLinks = $$('.nav nav a');
+  var sections = navLinks.map(function (a) { return $(a.getAttribute('href')); });
+  function onScroll() {
+    var y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    nav.classList.toggle('stuck', y > 8);
+    bar.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
+    var active = -1;
+    sections.forEach(function (s, i) { if (s.getBoundingClientRect().top < innerHeight * 0.4) active = i; });
+    if (y >= max - 2) active = sections.length - 1;
+    navLinks.forEach(function (a, i) { a.classList.toggle('active', i === active); });
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---- hero sky: stars, orbits, comet trails, meteors ---- */
+  var cv = $('#sky'), ctx = cv.getContext('2d');
+  var W, H, dpr, stars = [], meteors = [], px = 0.5, py = 0.5, visible = true, last = 0, nextMeteor = 1200;
+  var TINT = ['255,255,255', '255,255,255', '170,205,255', '255,196,160', '208,180,255'];
+  var orbits = [
+    { a: 0.30, e: 0.62, tilt: -0.42, speed: 0.55, phase: 0.0, col: '255,122,51', hot: true },
+    { a: 0.46, e: 0.40, tilt: -0.30, speed: 0.30, phase: 2.1, col: '61,214,255' },
+    { a: 0.64, e: 0.25, tilt: -0.52, speed: 0.18, phase: 4.2, col: '164,123,255' },
+    { a: 0.82, e: 0.12, tilt: -0.36, speed: 0.11, phase: 1.0, col: '255,77,157' }
+  ];
+  function kepler(M, e) { var E = M; for (var k = 0; k < 6; k++) E = M + e * Math.sin(E); return E; }
+  function size() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    stars = [];
+    var n = Math.round(W * H / 3600);
+    for (var i = 0; i < n; i++) stars.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.2 + 0.2, p: Math.random() * 6.28, s: Math.random() * 0.8 + 0.2, c: TINT[i % TINT.length] });
+  }
+  function spawn() {
+    var v = 520 + Math.random() * 360;
+    meteors.push({ x: W * (0.25 + Math.random() * 0.95), y: -30 + Math.random() * H * 0.3, vx: -v, vy: v * (0.42 + Math.random() * 0.2), life: 0, max: 0.9 + Math.random() * 0.6, c: ['255,255,255', '61,214,255', '255,77,157', '255,194,74'][Math.floor(Math.random() * 4)] });
+  }
+  function draw(t) {
+    var dt = Math.min((t - last) / 1000, 0.05); last = t;
+    ctx.clearRect(0, 0, W, H);
+    stars.forEach(function (s) {
+      var tw = 0.4 + 0.38 * Math.sin(t * 0.0012 * s.s + s.p);
+      ctx.fillStyle = 'rgba(' + s.c + ',' + tw.toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(s.x + (px - 0.5) * 18 * s.s, s.y + (py - 0.5) * 18 * s.s, s.r, 0, 6.283); ctx.fill();
+    });
+    var cx = W * (W < 760 ? 0.86 : 0.74) + (px - 0.5) * 30, cy = H * 0.46 + (py - 0.5) * 30;
+    var unit = Math.min(W, H * 1.5) * (W < 760 ? 0.7 : 0.62);
+    // planet: soft halo, lit sphere
+    var halo = ctx.createRadialGradient(cx, cy, 0, cx, cy, unit * 0.2);
+    halo.addColorStop(0, 'rgba(164,123,255,.34)'); halo.addColorStop(0.45, 'rgba(255,77,157,.12)'); halo.addColorStop(1, 'rgba(255,77,157,0)');
+    ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(cx, cy, unit * 0.2, 0, 6.283); ctx.fill();
+    var pr = Math.max(9, unit * 0.028);
+    var body = ctx.createRadialGradient(cx - pr * 0.4, cy - pr * 0.4, 0, cx, cy, pr);
+    body.addColorStop(0, '#ffe3c8'); body.addColorStop(0.45, '#ff7ab0'); body.addColorStop(1, '#4a2bb0');
+    ctx.fillStyle = body; ctx.beginPath(); ctx.arc(cx, cy, pr, 0, 6.283); ctx.fill();
+
+    orbits.forEach(function (o) {
+      var a = o.a * unit, b = a * Math.sqrt(1 - o.e * o.e), c = a * o.e;
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(o.tilt); ctx.translate(-c, 0);
+      ctx.strokeStyle = 'rgba(' + o.col + ',' + (o.hot ? 0.38 : 0.2) + ')'; ctx.lineWidth = 1;
+      ctx.setLineDash(o.hot ? [] : [3, 8]);
+      ctx.beginPath(); ctx.ellipse(0, 0, a, b, 0, 0, 6.283); ctx.stroke(); ctx.setLineDash([]);
+      var M = t * 0.0004 * o.speed + o.phase;
+      // comet trail: earlier positions on the same orbit
+      var R = o.hot ? 5.5 : 3.2;
+      for (var k = 26; k >= 1; k--) {
+        var Ek = kepler(M - k * 0.022, o.e), f = 1 - k / 27;
+        ctx.fillStyle = 'rgba(' + o.col + ',' + (f * 0.42).toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(a * Math.cos(Ek), b * Math.sin(Ek), R * (0.25 + 0.75 * f), 0, 6.283); ctx.fill();
+      }
+      var E = kepler(M, o.e), sx = a * Math.cos(E), sy = b * Math.sin(E);
+      if (o.hot) {
+        var near = Math.max(0, Math.cos(E)); // 1 at perigee
+        ctx.strokeStyle = 'rgba(' + o.col + ',' + (0.25 + 0.6 * near).toFixed(3) + ')'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(a, 0, 5 + 9 * near, 0, 6.283); ctx.stroke();
+      }
+      var glow = ctx.createRadialGradient(sx, sy, 0, sx, sy, R * 5.5);
+      glow.addColorStop(0, 'rgba(' + o.col + ',.55)'); glow.addColorStop(1, 'rgba(' + o.col + ',0)');
+      ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(sx, sy, R * 5.5, 0, 6.283); ctx.fill();
+      ctx.fillStyle = 'rgb(' + o.col + ')'; ctx.beginPath(); ctx.arc(sx, sy, R, 0, 6.283); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.beginPath(); ctx.arc(sx, sy, R * 0.4, 0, 6.283); ctx.fill();
+      ctx.restore();
+    });
+
+    if (!reduce && t > nextMeteor) { spawn(); nextMeteor = t + 1600 + Math.random() * 3800; }
+    meteors = meteors.filter(function (m) { return m.life < m.max; });
+    meteors.forEach(function (m) {
+      m.life += dt; m.x += m.vx * dt; m.y += m.vy * dt;
+      var fade = Math.sin(Math.PI * m.life / m.max), tx = m.x - m.vx * 0.16, ty = m.y - m.vy * 0.16;
+      var g = ctx.createLinearGradient(m.x, m.y, tx, ty);
+      g.addColorStop(0, 'rgba(' + m.c + ',' + fade.toFixed(3) + ')'); g.addColorStop(1, 'rgba(' + m.c + ',0)');
+      ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(tx, ty); ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,' + fade.toFixed(3) + ')'; ctx.beginPath(); ctx.arc(m.x, m.y, 1.6, 0, 6.283); ctx.fill();
+    });
+  }
+  function loop(t) { if (visible) draw(t); requestAnimationFrame(loop); }
+  size();
+  addEventListener('resize', function () { size(); if (reduce) draw(0); });
+  if (reduce) draw(0);
+  else {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(cv);
+    $('.hero').addEventListener('pointermove', function (e) { px = e.clientX / innerWidth; py = e.clientY / innerHeight; });
+    requestAnimationFrame(loop);
+  }
+  /* the star button in the nav: meteor shower */
+  $('#warp').addEventListener('click', function () {
+    if (reduce) return;
+    scrollTo({ top: 0, behavior: 'smooth' });
+    for (var i = 0; i < 18; i++) setTimeout(spawn, 250 + i * 90);
+  });
+})();
+</script>
 </body>
 </html>
