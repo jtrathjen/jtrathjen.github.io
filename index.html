@@ -491,10 +491,10 @@
 
 <section id="perigee">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="no">01</span><h2>Featured: Perigee</h2></div>
-    <p class="sec-sub reveal">The app this site started with.</p>
+    <div class="sec-head reveal"><span class="no">01</span><h2>Open source: Perigee</h2></div>
+    <p class="sec-sub reveal">The app this site started with. I've stopped working on it, so the code is yours to build on.</p>
 
-    <article class="card feature reveal" data-cat="apple" data-status="beta" data-name="perigee hermes ios agent chat">
+    <article class="card feature reveal" data-cat="apple" data-status="archived" data-name="perigee hermes ios agent chat">
       <div style="display:grid;gap:14px">
         <div class="card-top">
           <div class="icon" style="width:60px;height:60px;border-radius:14px"><img src="perigee-icon.png" alt="Perigee app icon" width="60" height="60"></div>
@@ -502,7 +502,7 @@
             <h3>Perigee</h3>
             <div class="kind">Native iOS client for Hermes agents</div>
           </div>
-          <span class="badge b-beta">TestFlight</span>
+          <span class="badge b-tool">No longer developed</span>
         </div>
         <p>Your agent runs on your own machine; Perigee is the moment it comes
         nearest. Chat with your Hermes from your phone, with streaming replies, tool
@@ -510,16 +510,16 @@
         no middleman servers. Your key goes in the iOS Keychain and your words go
         to your own hardware, nowhere else.</p>
         <div class="stack"><span>React Native</span><span>Expo</span><span>TypeScript</span><span>Swift modules</span><span>Tailscale</span><span>Cloudflare Workers</span></div>
-        <p class="support-note" id="support"><strong>Support:</strong> questions,
-        bug reports, and ideas are genuinely welcome. Email
-        <a href="mailto:jasontrathjen@gmail.com">jasontrathjen@gmail.com</a>.
-        There is no telemetry, so if something breaks, telling me is how it gets fixed.</p>
+        <div class="card-foot"><a class="go" href="https://github.com/jtrathjen/perigee">View the code <svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a></div>
+        <p class="support-note" id="support"><strong>Support:</strong> Perigee won't get
+        updates or fixes from me. The README covers running it, trying it without a server,
+        and making it your own.</p>
       </div>
       <ul class="points">
         <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><span><b>Private by construction.</b> Traffic rides your own tailnet; the gateway is never exposed to the internet.</span></li>
         <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><span><b>Streaming everything.</b> Replies, tool calls and approvals arrive as they happen.</span></li>
         <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><span><b>Feels native.</b> Live Activities and push, built with Swift modules where React Native runs out.</span></li>
-        <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><span><b>Status:</b> in TestFlight, App Store release planned.</span></li>
+        <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><span><b>Free to reuse.</b> MIT licensed, with mock servers, tests and the full decision log.</span></li>
       </ul>
     </article>
   </div>
@@ -887,7 +887,6 @@
   var names = $$('#grid .card[data-status="beta"] h3, #grid .card[data-status="dev"] h3').map(function (h) {
     return h.firstChild.textContent.trim();
   });
-  names.unshift('Perigee');
   var typed = $('#typed');
   if (reduce) { typed.textContent = names.slice(0, 3).join(', '); }
   else {
